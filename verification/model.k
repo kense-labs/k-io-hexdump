@@ -26,7 +26,7 @@ fn main() {
                     let exp_lines = if n == 0 { 0 } else { (n + w - 1) / w };
                     if rc != 0 || st.lines != exp_lines || st.bytes != n { ok = false; }
                     if n == 0 && out.len != 0 { ok = false; }
-                    if n > 0 && out[out.len - 1] != 10 { ok = false; }
+                    if n > 0 && (out.len == 0 || out[out.len - 1] != 10) { ok = false; }
                 } else {
                     if rc == 0 || out.len != 0 || st.lines != 0 { ok = false; }
                 }
