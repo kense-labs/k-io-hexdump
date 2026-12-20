@@ -1,4 +1,4 @@
-namespace core;
+namespace io_hexdump_core;
 import std;
 
 fn hex_nibble(n: i64) -> u8 {

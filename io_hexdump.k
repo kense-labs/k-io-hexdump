@@ -1,6 +1,6 @@
 namespace io_hexdump;
 import std;
-import .internal.core;
+import .internal.io_hexdump_core;
 
 struct DumpStats {
     lines: i64 = 0,
@@ -25,11 +25,11 @@ fn format_bytes(data: const u8[:], width: i64, base_offset: i64, out: u8[>..]&, 
     while pos < data.len {
         let rem = data.len - pos;
         let take = if rem < width { rem } else { width };
-        core::push_hex_u32(base_offset + pos, out);
+        io_hexdump_core::push_hex_u32(base_offset + pos, out);
         out.append(": ");
         for i in width {
             if i < take {
-                core::push_hex_byte(data[pos + i], out);
+                io_hexdump_core::push_hex_byte(data[pos + i], out);
             } else {
                 out.append("  ");
             }
@@ -37,7 +37,7 @@ fn format_bytes(data: const u8[:], width: i64, base_offset: i64, out: u8[>..]&, 
         }
         out.push(124);
         for i in take {
-            out.push(core::ascii_or_dot(data[pos + i]));
+            out.push(io_hexdump_core::ascii_or_dot(data[pos + i]));
         }
         out.push(124);
         out.push(10);
