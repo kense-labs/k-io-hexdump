@@ -1,0 +1,27 @@
+import std;
+import io_hexdump from "..";
+
+fn main() {
+    var out: u8[>..] = [];
+    var st = io_hexdump::DumpStats { .. };
+    var sample: u8[>..] = [];
+    sample.append("Hi");
+    sample.push(0);
+    sample.push(127);
+    // 01: valid 4-byte row dump
+    assert(io_hexdump::format_bytes(sample[..], 4, 0, out, st) == 0);
+    assert(st.lines == 1 && st.bytes == 4);
+    assert(out[..] == "00000000: 48 69 00 7f |Hi..|\n");
+
+    // 02: width out of range & negative offset
+    var out2: u8[>..] = [];
+    let rc_w = io_hexdump::format_bytes(sample[..], 17, 0, out2, st);
+    assert(rc_w == 1 && io_hexdump::hexdump_diagnostic(rc_w) == "row width must be 1..16");
+    let rc_o = io_hexdump::format_bytes(sample[..], 16, -1, out2, st);
+    assert(rc_o == 2 && io_hexdump::hexdump_diagnostic(rc_o) == "negative base offset");
+
+    // 03: empty input produces 0 lines
+    var out3: u8[>..] = [];
+    assert(io_hexdump::format_bytes("", 16, 16, out3, st) == 0 && st.lines == 0 && out3.len == 0);
+    print("E2E OK");
+}
