@@ -1,6 +1,6 @@
 # k-io-hexdump
 
-K0019 · 十六进制视图 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0019 · 十六进制视图 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 标准十六进制与 ASCII 侧栏视图格式化器，按 1..16 字节行宽输出偏移、双十六进制位与可打印字符映射。
 
@@ -11,7 +11,7 @@ K0019 · 十六进制视图 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import io_hexdump;`：
 
 ```sh
-k add kense-labs/k-io-hexdump --version "^0.1.0"
+k add kense-labs/k-io-hexdump --version "^0.1.1"
 k lock
 k audit
 ```
