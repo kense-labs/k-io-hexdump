@@ -23,5 +23,11 @@ fn main() {
     // 03: empty input produces 0 lines
     var out3: u8[>..] = [];
     assert(io_hexdump::format_bytes("", 16, 16, out3, st) == 0 && st.lines == 0 && out3.len == 0);
+
+    // 04: partial last row pads missing hex columns
+    var out4: u8[>..] = [];
+    assert(io_hexdump::format_bytes("Hi", 4, 0, out4, st) == 0 && st.lines == 1 && st.bytes == 2);
+    assert(out4[..] == "00000000: 48 69       |Hi|\n");
+    assert(io_hexdump::hexdump_diagnostic(0) == "ok");
     print("E2E OK");
 }
