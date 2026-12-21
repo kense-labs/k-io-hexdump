@@ -29,5 +29,21 @@ fn main() {
     assert(io_hexdump::format_bytes("Hi", 4, 0, out4, st) == 0 && st.lines == 1 && st.bytes == 2);
     assert(out4[..] == "00000000: 48 69       |Hi|\n");
     assert(io_hexdump::hexdump_diagnostic(0) == "ok");
+
+    // 05: line_count, encode_hex, decode_hex, format_compact
+    assert(io_hexdump::line_count(0, 16) == 0 && io_hexdump::line_count(17, 16) == 2 && io_hexdump::line_count(5, 0) == -1);
+    var hx: u8[>..] = [];
+    io_hexdump::encode_hex("Hi", false, hx);
+    assert(hx[..] == "4869");
+    var hx_up: u8[>..] = [];
+    io_hexdump::encode_hex("\xab\xcd", true, hx_up);
+    assert(hx_up[..] == "ABCD");
+    var cmp: u8[>..] = [];
+    io_hexdump::format_compact("Hi", ':', cmp);
+    assert(cmp[..] == "48:69");
+    var dec: u8[>..] = [];
+    assert(io_hexdump::decode_hex("48 69\n", dec) == 0 && dec[..] == "Hi");
+    assert(io_hexdump::decode_hex("486", dec) == 1);
+    assert(io_hexdump::decode_hex("48zz", dec) == 2);
     print("E2E OK");
 }

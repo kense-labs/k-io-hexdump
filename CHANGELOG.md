@@ -2,6 +2,11 @@
 
 All notable changes to `k-io-hexdump` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `encode_hex`, `decode_hex`, `format_compact`, and `line_count` to `io_hexdump`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

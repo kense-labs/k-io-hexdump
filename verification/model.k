@@ -35,4 +35,17 @@ fn main() {
             }
         }
     }
+    for n in 0..8 {
+        var hx: u8[>..] = [];
+        var dec: u8[>..] = [];
+        var cmp: u8[>..] = [];
+        io_hexdump::encode_hex(src[0..n], false, hx);
+        let rc = io_hexdump::decode_hex(hx[..], dec);
+        io_hexdump::format_compact(src[0..n], 32, cmp);
+        let exp_cmp = if n == 0 { 0 } else { n * 3 - 1 };
+        let ok = rc == 0 && hx.len == n * 2 && dec[..] == src[0..n] && cmp.len == exp_cmp
+            && io_hexdump::line_count(n, 4) == (if n == 0 { 0 } else { (n + 3) / 4 });
+        law(k, true, ok, ok);
+        k += 1;
+    }
 }

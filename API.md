@@ -3,8 +3,12 @@
 建议导入名为 `io_hexdump`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-format_bytes(input, options) -> Result
-hexdump_diagnostic(error) -> Diagnostic
+format_bytes(data, width, base_offset, out&, stats&) -> i64
+encode_hex(data, upper, out&)
+decode_hex(hex, out&) -> i64
+format_compact(data, sep, out&)
+line_count(byte_len, width) -> i64
+hexdump_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
