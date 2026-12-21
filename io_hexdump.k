@@ -7,13 +7,13 @@ struct DumpStats {
     bytes: i64 = 0,
 }
 
-fn hexdump_diagnostic(rc: i64) -> const u8[:] {
+inline fn hexdump_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "row width must be 1..16"; }
     return "negative base offset";
 }
 
-fn format_bytes(data: const u8[:], width: i64, base_offset: i64, out: u8[>..]&, stats: DumpStats&) -> i64 {
+inline fn format_bytes(data: const u8[:], width: i64, base_offset: i64, out: u8[>..]&, stats: DumpStats&) -> i64 {
     stats = DumpStats { .. };
     if width < 1 || width > 16 {
         return 1;
@@ -23,25 +23,11 @@ fn format_bytes(data: const u8[:], width: i64, base_offset: i64, out: u8[>..]&, 
     }
     var pos: i64 = 0;
     while pos < data.len {
-        let rem = data.len - pos;
+        let p = pos;
+        let rem = data.len - p;
         let take = if rem < width { rem } else { width };
-        io_hexdump_core::push_hex_u32(base_offset + pos, out);
-        out.append(": ");
-        for i in width {
-            if i < take {
-                io_hexdump_core::push_hex_byte(data[pos + i], out);
-            } else {
-                out.append("  ");
-            }
-            out.push(32);
-        }
-        out.push(124);
-        for i in take {
-            out.push(io_hexdump_core::ascii_or_dot(data[pos + i]));
-        }
-        out.push(124);
-        out.push(10);
-        pos += take;
+        io_hexdump_core::append_row(io_hexdump_core::safe_sub(data, p, p + take), width, base_offset + p, out);
+        pos = p + take;
         stats.lines += 1;
     }
     stats.bytes = data.len;
