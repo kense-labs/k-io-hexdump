@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `88ecc39c1c612d65fd842726064070e25508bf94`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `9b9129926603bcccb732862f9897d55661d2f9c4`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为标准十六进制与 ASCII 侧栏视图格式化器，按 1..16 字节行宽输出偏移、双十六进制位与可打印字符映射。
-- [独立判据及枚举](model.k) 生成 48 个观察值，期望为真的有 16 个，为假的有 32 个。
+- [独立判据及枚举](model.k) 生成 56 个观察值，期望为真的有 24 个，为假的有 32 个。
 - 输入边界为行宽 0..17（抽样边界值）、基础偏移 -1..16 与输入长度 0..10，验证行宽范围、行数与非空输出格式不变式。
-- 契约文件 SHA-256 为 `f860d8a2ac8cc8100a550f99d90567f510bd0ab5842c78906af23534a2a75ee8`。
+- 契约文件 SHA-256 为 `c791b4a3413e6e9e4d8f548f4c46efa8df184c3407de5b5411f1c2697039e8ba`。
 
 ## 结果
 
 ```text
-states: 95 generated, 48 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=47 Evaluate=47
+states: 111 generated, 56 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=55 Evaluate=55
 VERDICT: PASS
-states: 97 generated, 49 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=48 Evaluate=48
+states: 113 generated, 57 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=56 Evaluate=56
 VERDICT: PASS
 ```
 
